@@ -111,6 +111,8 @@ public class RecieverService {
                     DonorDTO donor = new DonorDTO();
                     donor.setDonorName(d.getDonorName());
                     donor.setDonorArea(d.getDonorArea());
+                    donor.setDonorMandal(d.getDonorMandal());
+                    donor.setDonorDistrict(d.getDonorDistrict());
                     return donor;
                 }).toList();
                 

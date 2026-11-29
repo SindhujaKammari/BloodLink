@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ValidDonors } from "../../API/bloodlinkAPI";
-import "../Styles.css"
+import SearchDonorComponent from "../../Component/SearchDonorComponent.jsx";
+import "./SearchDonor.css";
 export default function SearchDonors(){
     let [ formData , setFormData] = useState({
         bloodType:"",
@@ -33,59 +34,57 @@ export default function SearchDonors(){
         }
     }
 
-    return(<div id="container">
-        <form onSubmit={handleSubmit}>
-            <label htmlFor="bloodType"> Blood Type <span aria-hidden="true" style={{ color: "red", background:"inherit" }}>*</span> <br/>
-                <select id="bloodType" name="bloodType" value={formData.bloodType} onChange={handleChange} required>
-                    <option value="">Select blood type</option>
-                    <option value="O+">O+</option>
-                    <option value="O-">O-</option>
-                    <option value="A+">A+</option>
-                    <option value="A-">A-</option>
-                    <option value="B+">B+</option>
-                    <option value="B-">B-</option>
-                    <option value="AB+">AB+</option>
-                    <option value="AB-">AB-</option>
-                </select>
-            </label>
-            <br/>
-
-            <label htmlFor="location"> Location scope <span aria-hidden="true" style={{ color: "red", background:"inherit" }}>*</span> <br/>
-                <select id="location" name="location" value={formData.location} onChange={handleChange} required>
-                    <option value="">Select location scope</option>
-                    <option value="all">All locations</option>
-                    <option value="area">Area</option>
-                    <option value="mandal">Mandal</option>
-                    <option value="district">District</option>
-                </select>
-            </label>
-            <br/>
-
-            <label htmlFor="place">
-                Place <span aria-hidden="true" style={{ color: "red", background:"inherit" }}>*</span> <br/>
-                <input
-                    id="place"
-                    type="text"
-                    placeholder="Enter an exact area, mandal, or district"
-                    name="place"
-                    value={formData.place}
-                    onChange={handleChange}
-                    required={formData.location !== "" && formData.location !== "all"}
-                    disabled={formData.location === "all"}
-                />
-            </label>
-            <br/>
-
-            <button type="submit">Submit</button>
-        </form>
+    return(
+    <div className="search-donors" >
+        <div  className="search-donors-form-container">
+            <form onSubmit={handleSubmit} id="search-donor-form">
+                <label htmlFor="bloodType"> Blood Type <span aria-hidden="true" style={{ color: "red", background:"inherit" }}>*</span> <br/>
+                    <select id="bloodType" name="bloodType" value={formData.bloodType} onChange={handleChange} required>
+                        <option value="">Select blood type</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                    </select>
+                </label>
+                <span className="search-donor-separator" aria-hidden="true">|</span>
+                <label htmlFor="location"> Location scope <span aria-hidden="true" style={{ color: "red", background:"inherit" }}>*</span> <br/>
+                    <select id="location" name="location" value={formData.location} onChange={handleChange} required>
+                        <option value="">Select location scope</option>
+                        <option value="all">All locations</option>
+                        <option value="area">Area</option>
+                        <option value="mandal">Mandal</option>
+                        <option value="district">District</option>
+                    </select>
+                </label>
+                <span className="search-donor-separator" aria-hidden="true">|</span>
+                <label htmlFor="place">
+                    Place <span aria-hidden="true" style={{ color: "red", background:"inherit" }}>*</span> <br/>
+                    <input
+                        id="place"
+                        type="text"
+                        placeholder="Enter an exact area, mandal, or district"
+                        name="place"
+                        value={formData.place}
+                        onChange={handleChange}
+                        required={formData.location !== "" && formData.location !== "all"}
+                        disabled={formData.location === "all"}
+                    />
+                </label>
+                <button type="submit" id="search-donor-button">Submit</button>
+            </form>
+        </div>
+       
         {errorMessage && <p role="alert">{errorMessage}</p>}
         {listOfDonors.length > 0 ? (
             <ul>
                 {listOfDonors.map((donor, index) => (
                     <li key={`${donor.donorName}-${index}`}>
-                        {donor.donorName}
-                        {donor.donorArea && ` - ${donor.donorArea}`}
-                        {donor.donorDistrict && ` - ${donor.donorDistrict}`}
+                        <SearchDonorComponent data={donor} />
                     </li>
                 ))}
             </ul>

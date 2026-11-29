@@ -1,0 +1,113 @@
+.search-donors-form-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#search-donor-form{
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    justify-content:center;
+    position: relative;
+    top:20px;
+    height: 100px;
+    width: fit-content;
+    padding: 14px;
+    background-color: #FFFFFF;
+    box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.08);
+    border-radius: 10px;
+}
+.search-donor-separator{
+    display: inline-block;
+    align-self: center;
+    margin: 0 10px;
+    width: 1px;
+    height: 40px;
+    color: rgb(0, 0, 0);
+    font-size: 0;
+}
+
+
+
+label, input, select{
+    margin:10px;
+    height: 100%;
+    background-color: inherit;
+}
+
+input,select{
+    height: 35px;
+    width:250px;
+    text-align: center;
+    border:1px solid rgb(101, 99, 99);
+}
+
+#search-donor-button{
+    background-color: #EA580C ;
+    color: #FFFFFF;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+#search-donor-button:focus{
+    background-color: #FF7A2E;
+    cursor: pointer;
+}
+
+ul{
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    background-color: inherit;
+}
+
+li{
+    height: auto;
+
+    margin: 10px auto;
+    list-style: none;
+    position: relative;
+    top: 10px;
+}
+/* The whole card for one donor */
+.donor-card-container {
+  display: inline-block;
+  vertical-align: top;
+  box-sizing: border-box;
+  width: 350px;
+  max-width: calc(100% - 16px);
+  margin: 8px;
+  padding: 20px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  background: #FFFFFF;
+  color: #252525;
+  border: 1px solid #DADADA;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(31, 59, 102, 0.14);
+}
+
+/* Each line inside the card */
+.donor-card-container .donor-card {
+  width: auto;
+  height: auto;
+  margin: 6px 0 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  line-height: 1.4;
+}
+
+/* Name line */
+.donor-card-container .donor-card:first-child {
+  margin: 0 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #DADADA;
+  color: #1F3B66;
+  font-size: 1.15em;
+  font-weight: 700;
+}
+strong{background-color: inherit;}

@@ -18,54 +18,90 @@ body {
 #container {
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
     width: 100%;
-    min-height: 100vh;
+    flex: 1;
+    min-height: 0;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 32px 16px;
 }
 
-form {
-    height: 500px;
-    width: 400px;
+#container form {
+    height: auto;
+    width: min(100%, 520px);
+    margin: 0 auto;
+    padding: 28px;
     background-color: #FFFFFF;
     box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.08);
     border-radius: 10px;
 }
 
-label {
+#container form label {
+    display: block;
     background-color: transparent;
+    color: #252525;
+    line-height: 1.5;
+    text-align: left;
 }
 
-input {
-    margin: 20px;
-    background-color: inherit;
-    border: transparent;
-    border-bottom: 2px solid #151515 !important;
-    transition: all 0.05s ease;
-    text-align: center;
+#container form hr {
+    margin: 18px 0;
+    border: 0;
+    border-top: 1px solid #EEE9E4;
 }
 
-input:focus {
-    transform: scale(1.05);
-    text-align: center;
-    border: none;
-    outline: none;
+#container form input,
+#container form select {
+    display: block;
+    position: static;
+    width: 100%;
+    min-height: 44px;
+    margin: 8px 0 0;
+    padding: 10px 12px;
+    border: 1px solid #D8D2CC !important;
+    border-radius: 6px;
+    background-color: #FFFFFF;
+    color: #252525;
+    font: inherit;
+    text-align: left;
 }
 
-input:active {
-    outline: none;
+#container form input:focus,
+#container form select:focus {
+    border-color: #8F0E15 !important;
+    outline: 2px solid rgba(143, 14, 21, 0.18);
+    outline-offset: 1px;
 }
 
-/* DONOR BUTTON */
-#donor-button {
-    background-color: rgba(232, 19, 19, 0.944);
-    border: transparent;
-    border-radius: 10px;
-    height: 30px;
-    width: 120px;
-    font-size: 15px;
-    color: #fcf2c0 !important;
+#container form input:disabled {
+    background-color: #F5F1EB;
+    color: #777777;
+    cursor: not-allowed;
 }
 
-#donor-button:hover {
+#container form button {
+    min-height: 44px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 6px;
+    background-color: #B5121B;
+    color: #FFFFFF;
+    font: inherit;
+    cursor: pointer;
+}
+
+#container form button:hover {
     background-color: #8F0E15;
+}
+
+@media (max-width: 480px) {
+    #container {
+        padding: 20px 12px;
+        gap: 16px;
+    }
+
+    #container form {
+        padding: 20px;
+    }
 }

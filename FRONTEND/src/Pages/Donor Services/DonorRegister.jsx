@@ -57,7 +57,7 @@ export default function DonorRegister(){
             <label htmlFor="donorName">Enter Donor's Name <span aria-hidden="true" style={{ color: "red", background:"inherit" }}>*</span> <br/>
                 <input id="donorName" type="text" placeholder="Enter DonorName" name="donorName" value={formData.donorName} onChange={handleChanges} required/>
             </label>
-            <br/>
+            <hr/>
 
             <label htmlFor="bloodType"> Blood Type <span aria-hidden="true" style={{ color: "red", background:"inherit" }}>*</span> <br/>
                 <select id="bloodType" name="bloodType" value={formData.bloodType} onChange={handleChanges} required>
@@ -71,32 +71,32 @@ export default function DonorRegister(){
                     <option value="AB-">AB-</option>
                 </select>
             </label>
-            <br/>
+            <hr/>
 
             <label htmlFor="phoneNum"> Contact (phone Num) <span aria-hidden="true" style={{ color: "red", background:"inherit" }}>*</span> <br/>
                 <input id="phoneNum" type="text" placeholder="Enter phone number" name="phoneNum" value={formData.phoneNum} onChange={handleChanges} required/>
             </label>
-            <br/>
+            <hr/>
 
             <label htmlFor="donorArea"> Enter Area <span aria-hidden="true" style={{ color: "red", background:"inherit" }}>*</span> <br/>
                 <input id="donorArea" type="text" placeholder="Enter DonorArea" name="donorArea" value={formData.donorArea} onChange={handleChanges}/>
             </label>
-            <br/>
+            <hr/>
 
             <label htmlFor="donorMandal"> Enter Mandal <span aria-hidden="true" style={{ color: "red", background:"inherit" }}>*</span> <br/>
                 <input id="donorMandal" type="text" placeholder="Enter DonorMandal" name="donorMandal" value={formData.donorMandal} onChange={handleChanges}/>
             </label>
-            <br/>
+            <hr/>
 
             <label htmlFor="donorDistrict"> Enter District <span aria-hidden="true" style={{ color: "red", background:"inherit" }}>*</span> <br/>
                 <input id="donorDistrict" type="text" placeholder="Enter DonorDistrict" name="donorDistrict" value={formData.donorDistrict} onChange={handleChanges}/>
             </label>
-            <br/>
+            <hr/>
 
             <label htmlFor="lastDonate"> When did you donate your blood ? or is it your first time <span aria-hidden="true" style={{ color: "red", background:"inherit" }}>*</span> <br/>
                 <input id="lastDonate" type="date" name="lastDonate" value={formData.lastDonate} onChange={handleChanges}/>
             </label>
-            <br/>
+            <hr/>
 
             <button type="submit" id="donor-button">Register Donor</button>
             {message && <p role="status">{message}</p>}

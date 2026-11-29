@@ -49,7 +49,7 @@ export default function RecieverRegister(){
             <label htmlFor="recieverName"> Patient's Name <span aria-hidden="true" style={{ color: "red", background:"inherit" }}>*</span> <br/>
                 <input id="recieverName" type="text" placeholder="Enter Reciever Name" name="recieverName" value={formData.recieverName} onChange={handleChange} required />
             </label>
-            <br/>
+            <hr/>
             <label htmlFor="bloodType"> Blood Type <span aria-hidden="true" style={{ color: "red", background:"inherit" }}>*</span> <br/>
                 <select id="bloodType" name="bloodType" value={formData.bloodType} onChange={handleChange} required>
                     <option value="">Select blood type</option>
@@ -63,7 +63,7 @@ export default function RecieverRegister(){
                     <option value="AB-">AB-</option>
                 </select>
             </label>
-            <br/>
+            <hr/>
             <label htmlFor="emergencyLevel"> Emergency level <span aria-hidden="true" style={{ color: "red", background:"inherit" }}>*</span> <br/>
                 <select id="emergencyLevel" name="emergencyLevel" value={formData.emergencyLevel} onChange={handleChange} required>
                     <option value="">Select emergency level</option>
@@ -72,23 +72,23 @@ export default function RecieverRegister(){
                     <option value="low">low</option>
                 </select>
             </label>
-            <br/>
+            <hr/>
             <label htmlFor="hospitalName">Hospital Name and Branch(Address) <span aria-hidden="true" style={{ color: "red", background:"inherit" }}>*</span> <br/>
                 <input id="hospitalName" type="text" placeholder="Enter Hospital Name" name="hospitalName" value={formData.hospitalName} onChange={handleChange} required />
             </label>
-            <br/>
+            <hr/>
             <label htmlFor="surgeryType"> Surgery <span aria-hidden="true" style={{ color: "red", background:"inherit" }}>*</span> <br/>
                 <input id="surgeryType" type="text" placeholder="Enter Surgery Name" name="surgeryType" value={formData.surgeryType} onChange={handleChange} required />
             </label>
-            <br/>
+            <hr/>
             <label htmlFor="recieverArea">Enter Reciever Area <span aria-hidden="true" style={{ color: "red", background:"inherit" }}>*</span> <br/>
                 <input id="recieverArea" type="text" placeholder="Enter Reciever Area or just hospital Area" name="recieverArea" value={formData.recieverArea} onChange={handleChange} required />
             </label>
-            <br/>
+            <hr/>
             <label htmlFor="unitRequired">Enter Units Required <span aria-hidden="true" style={{ color: "red", background:"inherit" }}>*</span> <br/>
                 <input id="unitRequired" type="number" min="1" placeholder="Enter No of units required for surgery" name="unitRequired" value={formData.unitRequired} onChange={handleChange} required />
             </label>
-            <br/>
+            <hr/>
 
             <button type="submit">Submit</button>
             
