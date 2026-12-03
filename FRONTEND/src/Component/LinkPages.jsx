@@ -4,6 +4,7 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import SearchDonors from "../Pages/Donor Services/SearchDonors";
 import RecieverRegister from "../Pages/Reciever/RecieverRegister";
 import "./Navbar.css"
+import Error from "../Pages/Error";
 export default function DonorPage(){
     return(
         <Routes>
@@ -12,7 +13,7 @@ export default function DonorPage(){
             <Route path="/modify" element={<ModifyDonor />} />
             <Route path="/search/donors" element={<SearchDonors/>} />
             <Route path="/receiver/register" element={<RecieverRegister/>}/>
-            
+            <Route path="/error" element={<Error/>} />
         </Routes>
     )
 }

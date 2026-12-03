@@ -38,11 +38,13 @@ public class DonorController {
     }
 
     @PostMapping("/donor/register")
-    public ResponseEntity<String> registerDonor(@Valid @RequestBody Donor donor) {
+    public ResponseEntity<DonorRegistrationResponse> registerDonor(@Valid @RequestBody Donor donor) {
         Donor response = donorService.registerDonor(donor);
         return ResponseEntity.status(HttpStatus.ACCEPTED)
-                .body("Yay!! A new donor❤️..  \nThank you for becoming a blood donor🩸" + "\nName:" +response.getDonorName() + "\nID:"+response.getDonorId() +
-                "\nBloodType:"+response.getBloodType());
+                .body(new DonorRegistrationResponse(
+                        response.getDonorId(),
+                        response.getDonorName(),
+                        response.getBloodType()));
     }
 
     @PutMapping("/donor/update/{donor_id}")
@@ -62,6 +64,8 @@ public class DonorController {
     }
 
     
+
+    public record DonorRegistrationResponse(UUID donorId, String donorName, String bloodType) {}
 
     private UUID parseDonorId(String donorId) {
         String normalizedId = donorId.trim();

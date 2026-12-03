@@ -2,7 +2,9 @@ import { useState } from "react";
 import { ValidDonors } from "../../API/bloodlinkAPI";
 import SearchDonorComponent from "../../Component/SearchDonorComponent.jsx";
 import "./SearchDonor.css";
+import { useNavigate } from "react-router-dom";
 export default function SearchDonors(){
+    const navigate = useNavigate();
     let [ formData , setFormData] = useState({
         bloodType:"",
         location:"",
@@ -31,6 +33,7 @@ export default function SearchDonors(){
             setListOfDonors(data);
         }catch(err){
             setErrorMessage(err.message || "Sorry! No donors could be found.");
+            navigate("/error");
         }
     }
 

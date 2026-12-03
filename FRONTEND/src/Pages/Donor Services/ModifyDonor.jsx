@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { DonorUpdate, getDonor } from "../../API/bloodlinkAPI";
 import "../Styles.css";
+import { useNavigate } from "react-router-dom";
 
 export default function ModifyDonor() {
+    const navigate = useNavigate();
     let [donorId , setDonorId] = useState("");
     const [formData, setFormData] = useState({
         donorName: "",
@@ -14,17 +16,14 @@ export default function ModifyDonor() {
         lastDonate:""
     });
 
-    const [visibility , setVisibility] = useState(false);
-    const [message, setMessage] = useState("");
+    const [search , setSearch] = useState(true);
+    const [formVisibility , setFormVisibility] = useState(false);
 
-    function handleChanges(event) {
-        const { name, value } = event.target;
-        setFormData(data => ({ ...data, [name]: value }));
-    }
 
+    // SUBMIT FUNCTION FOR SEARCH DONOR ID 
     async function handleSearch(event) {
         event.preventDefault();
-        setMessage("");
+        
         try {
             const donor = await getDonor(donorId);
             setFormData({
@@ -36,31 +35,39 @@ export default function ModifyDonor() {
                 donorDistrict: donor.donorDistrict || "",
                 lastDonate: donor.lastDonate ? donor.lastDonate.split("-").reverse().join("-") : ""
             });
-            setVisibility(true);
+            setFormVisibility(true);
+            setSearch(false);
+            
         } catch (error) {
-            setVisibility(false);
-            setMessage(error.message);
+            navigate("/error", { state : { message: error.message } });
         }
     }
 
+    //HANDLE CHANGES FUNCTION FOR EACH INDIVIDUAL FORM INPUT TAGS
+    function handleChanges(event) {
+        const { name, value } = event.target;
+        setFormData(data => ({ ...data, [name]: value }));
+    }
+
+
+    //FINAL SUBMIT FUNCTION FOR FORM (THIS IS ONLY AFTER DONOR ID IS VERIFIED)
     async function handleSubmit(event) {
         event.preventDefault();
-        setMessage("Updating...");
         try {
             const [year, month, date] = formData.lastDonate.split("-");
             await DonorUpdate(donorId, {
                 ...formData,
                 lastDonate: formData.lastDonate ? `${date}-${month}-${year}` : ""
             });
-            setMessage("Donor updated successfully.");
+
         } catch (error) {
-            setMessage(error.message);
+            navigate("/error", { state: { message: error.message } });
         }
     }
 
     return(
         <div id="container">
-            <form onSubmit={handleSearch}>
+            <form onSubmit={handleSearch} style={{display: search? "block":"none"}}>
                 <label htmlFor="donorId">Donor Unique ID <span aria-hidden="true" style={{ color: "red", background:"inherit" }}>*</span> <br/>
                     <input id="donorId" type="text" placeholder="Enter Donor Unique Id" value={donorId} name="donorId" onChange={event => setDonorId(event.target.value)} required/>
                 </label>
@@ -68,16 +75,26 @@ export default function ModifyDonor() {
                 <button type="submit">Search</button>
             </form>
 
-            {visibility && <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} style={{display: formVisibility? "block":"none"}}>
                 <label htmlFor="donorName">Donor Name <span aria-hidden="true" style={{ color: "red", background:"inherit" }}>*</span> <br/>
                     <input id="donorName" type="text" placeholder="Enter DonorName" name="donorName" value={formData.donorName} onChange={handleChanges} required/>
                 </label>
                 <hr/>
 
-                <label htmlFor="bloodType">Blood Type <span aria-hidden="true" style={{ color: "red", background:"inherit" }}>*</span> <br/>
-                    <input id="bloodType" type="text" placeholder="Enter bloodType" name="bloodType" value={formData.bloodType} onChange={handleChanges} required/>
-                </label>
-                <hr/>
+                <label htmlFor="bloodType"> Blood Type <span aria-hidden="true" style={{ color: "red", background:"inherit" }}>*</span> <br/>
+                <select id="bloodType" name="bloodType" value={formData.bloodType} onChange={handleChanges} required>
+                    <option value="" disabled>Select blood type</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                </select>
+            </label>
+            <hr/>
 
                 <label htmlFor="phoneNum">Phone Number <span aria-hidden="true" style={{ color: "red", background:"inherit" }}>*</span> <br/>
                     <input id="phoneNum" type="text" placeholder="Enter phone number" name="phoneNum" value={formData.phoneNum} onChange={handleChanges} required/>
@@ -105,8 +122,8 @@ export default function ModifyDonor() {
                 <hr/>
 
                 <button type="submit">Update Donor</button>
-            </form>}
-            
+                
+            </form>
         </div>
     )
 }

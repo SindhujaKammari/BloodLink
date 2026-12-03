@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { DonorRegister as registerDonor } from "../../API/bloodlinkAPI";
 import "../Styles.css";
+import DonorReciept from "../../Component/DonorReciept";
+import "../../Component/DonorReciept.css";
 
 function ModifyDate(lastDonate){
     if(!lastDonate) return "";
@@ -18,9 +20,11 @@ export default function DonorRegister(){
         donorDistrict:"",
         lastDonate:""
     });
+    const [ DonorOutput , setDonorOutput] = useState(null)
 
     const [message, setMessage] = useState("");
-    
+    const [formVisibility , setFormVisibility] = useState(true);
+    const [recieptVisibilty , setRecieptVisibilty] = useState(false);
     
 
     function handleChanges(event){
@@ -36,7 +40,7 @@ export default function DonorRegister(){
                 ...formData,
                 lastDonate: ModifyDate(formData.lastDonate)
             };
-            await registerDonor(donorData);
+            setDonorOutput(await registerDonor(donorData));
             setMessage("Registration successful!");
             setFormData({
                 donorName: "",
@@ -47,13 +51,15 @@ export default function DonorRegister(){
                 donorDistrict:"",
                 lastDonate:""
             });
+            setFormVisibility(false);
+            setRecieptVisibilty(true);
         } catch (error) {
             setMessage(error.message || "Registration failed!");
         }
     }
 
     return(<div id="container"> 
-        <form onSubmit={handleSubmit} >
+        <form onSubmit={handleSubmit} style={{"display": formVisibility? "block":"none"} }>
             <label htmlFor="donorName">Enter Donor's Name <span aria-hidden="true" style={{ color: "red", background:"inherit" }}>*</span> <br/>
                 <input id="donorName" type="text" placeholder="Enter DonorName" name="donorName" value={formData.donorName} onChange={handleChanges} required/>
             </label>
@@ -61,6 +67,7 @@ export default function DonorRegister(){
 
             <label htmlFor="bloodType"> Blood Type <span aria-hidden="true" style={{ color: "red", background:"inherit" }}>*</span> <br/>
                 <select id="bloodType" name="bloodType" value={formData.bloodType} onChange={handleChanges} required>
+                    <option value="" disabled>Select blood type</option>
                     <option value="O+">O+</option>
                     <option value="O-">O-</option>
                     <option value="A+">A+</option>
@@ -99,8 +106,11 @@ export default function DonorRegister(){
             <hr/>
 
             <button type="submit" id="donor-button">Register Donor</button>
-            {message && <p role="status">{message}</p>}
+            {message && <p role="status">{message}{console.log(message)}</p>}
         </form>
+        <div style={{display: recieptVisibilty?"block":"none"}} >
+            {DonorOutput && <DonorReciept DonorOutput={DonorOutput} />}
+        </div>
         
     </div>);
 }

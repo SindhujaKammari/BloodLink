@@ -13,7 +13,7 @@ export async function DonorRegister(donorData) {
         const error = await response.text();
         throw new Error(error || "Failed to register the current donor");
     }
-    return response.text();
+    return response.json();
 }
 
 /* GET A DONOR BY ID */

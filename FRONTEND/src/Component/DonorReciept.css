@@ -1,0 +1,16 @@
+#DonorRecieptCard{
+    height: 200px;
+    width:450px;
+    margin:5px;
+    padding:10px;
+    background: #FFFFFF;
+    color: #252525;
+    border: 1px solid #DADADA;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(31, 59, 102, 0.14);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+}
+.DonorRecieptContent{background-color: #FFFFFF !important;}

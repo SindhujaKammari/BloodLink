@@ -7,7 +7,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 
 import java.time.LocalDate;
 
@@ -63,7 +62,10 @@ class BloodDonorApplicationTests {
 						}
 						"""))
 				.andExpect(status().isAccepted())
-				.andExpect(content().string(org.hamcrest.Matchers.containsString("Test Donor")));
+				.andExpect(jsonPath("$.donorName").value("Test Donor"))
+				.andExpect(jsonPath("$.donorId").isNotEmpty())
+				.andExpect(jsonPath("$.bloodType").value("O-"))
+				.andExpect(jsonPath("$.phoneNum").doesNotExist());
 
 		assertEquals(1, donorRepo.count());
 		assertEquals("Test Donor", donorRepo.findAll().get(0).getDonorName());

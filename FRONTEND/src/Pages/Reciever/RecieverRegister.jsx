@@ -41,6 +41,7 @@ export default function RecieverRegister(){
             setMsg("Completed");
         } catch (error) {
             setMsg(error.message);
+            navigate("/error");
         }
     }
     
