@@ -4,7 +4,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.hamcrest.Matchers.containsInAnyOrder;
 import static org.hamcrest.Matchers.hasSize;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -28,7 +30,8 @@ import blood_donor.blood_donor.Repos.DonorRepo;
 		"spring.datasource.url=jdbc:h2:mem:bloodlink-test",
 		"spring.datasource.driver-class-name=org.h2.Driver",
 		"spring.datasource.username=sa",
-		"spring.datasource.password="
+		"spring.datasource.password=",
+		"app.cors.allowed-origins=https://bloodlink.example.com,http://localhost:5173"
 })
 class BloodDonorApplicationTests {
 
@@ -45,6 +48,15 @@ class BloodDonorApplicationTests {
 
 	@Test
 	void contextLoads() {
+	}
+
+	@Test
+	void corsAllowsConfiguredFrontendOrigin() throws Exception {
+		mockMvc.perform(options("/donor/register")
+				.header("Origin", "https://bloodlink.example.com")
+				.header("Access-Control-Request-Method", "POST"))
+				.andExpect(status().isOk())
+				.andExpect(header().string("Access-Control-Allow-Origin", "https://bloodlink.example.com"));
 	}
 
 	@Test

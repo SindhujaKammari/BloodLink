@@ -1,4 +1,8 @@
-const BASE_URL = "http://localhost:8080";
+const BASE_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, "");
+
+if (!BASE_URL) {
+    throw new Error("VITE_API_BASE_URL must be configured before starting the frontend.");
+}
 
 /*DONOR SERVICES */
 /* DONOR REGISTER */
