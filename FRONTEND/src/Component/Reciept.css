@@ -1,0 +1,94 @@
+#DonorData , #RecieverData{
+    height: 600px;
+    width: 400px;
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0px 0px 10px 0px rgba(0,0,0,0.75);
+    padding: 20px;
+    position:relative;
+    bottom:25px;
+}
+
+ #findDonors, #backToHome, #copyId{
+    background-color:white;
+    color: #1f3b66;
+    border: #1f3b66 solid 2px;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+#title{
+    display: grid;
+    grid-template-columns: 0.5fr 2fr;
+    align-items: center;
+    background-color: inherit;
+    padding: 10px;
+}
+
+#bloodTypeIcon{
+    display: grid;
+    place-items: center;
+    height: 75px;
+    width: 75px;
+    text-align: center;
+    line-height: 1;
+    border-radius: 50%;
+    background-color: #B5121B;
+    font-weight: 900;
+    font-size: 22px;
+    color:ivory
+}
+#recieptTitle h3 , #recieptTitle h5{
+    background-color: white;
+    padding-left:10px;
+    color:grey;
+}
+#recieptTitle h3{
+    font-size: 20px;
+    font-weight: 900;
+    text-align: left;
+    color:#1f3b66;
+}
+
+#copy{
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    height: auto;
+    width: 100%;
+    border-radius: 15px;
+    padding:5px;
+}
+#copy div {
+    padding: 10px;
+    border-radius: 5px;
+    text-align: left;
+}
+#copyId{
+    margin:20px 3px;
+    padding:0px;
+    height: 50px;
+    font-size: 16px;
+}
+#details{
+    background-color: #ffffff !important;
+    margin:10px 0px;
+}
+#details span{
+    background-color: inherit;
+}
+#details hr{
+    margin: 8px 10px;
+    border: 0;
+    border-top: 1px solid #DADADA;
+}
+#name, #BloodType, #Area , #Mandal,#District , #lastDonate ,#nextDonate , #emergencyLevel , #unitRequired,#hospitalName,#hospitalArea,#unitsRequired{
+    display:flex;
+    justify-content: space-between;
+    padding:0px 10px;
+    background-color: inherit;
+    margin:10px 0px;
+}
+
+

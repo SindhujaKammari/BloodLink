@@ -1,8 +1,11 @@
 import { useState } from "react"
 import { RecieverRegister as registerReciever } from "../../API/bloodlinkAPI";
 import "../Styles.css";
+import { useNavigate } from "react-router-dom";
+import Reciept from "../../Component/Reciept";
 
 export default function RecieverRegister(){
+    const navigate = useNavigate();
     const [formData , setFormData] = useState(
         {
             recieverName:"",
@@ -15,6 +18,8 @@ export default function RecieverRegister(){
         }
     )
     const [msg , setMsg] = useState("In-Progress");
+    const [recieverOutput, setRecieverOutput] = useState(null);
+    const [recieptVisibilty , setRecieptVisibilty] = useState(false);
 
     function handleChange(event){
         const {name , value} = event.target ;
@@ -25,10 +30,11 @@ export default function RecieverRegister(){
         event.preventDefault();
         setMsg("In-Progress");
         try {
-            await registerReciever({
+            const reciever = await registerReciever({
                 ...formData,
                 unitRequired: Number(formData.unitRequired)
             });
+            setRecieverOutput(reciever);
             setFormData({
                 recieverName:"",
                 bloodType:"",
@@ -39,6 +45,7 @@ export default function RecieverRegister(){
                 unitRequired:""
             });
             setMsg("Completed");
+            setRecieptVisibilty(true);
         } catch (error) {
             setMsg(error.message);
             navigate("/error");
@@ -46,14 +53,14 @@ export default function RecieverRegister(){
     }
     
     return(<div id="container">
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} style={{display: !recieptVisibilty? "block":"none"}}>
             <label htmlFor="recieverName"> Patient's Name <span aria-hidden="true" style={{ color: "red", background:"inherit" }}>*</span> <br/>
                 <input id="recieverName" type="text" placeholder="Enter Reciever Name" name="recieverName" value={formData.recieverName} onChange={handleChange} required />
             </label>
             <hr/>
             <label htmlFor="bloodType"> Blood Type <span aria-hidden="true" style={{ color: "red", background:"inherit" }}>*</span> <br/>
                 <select id="bloodType" name="bloodType" value={formData.bloodType} onChange={handleChange} required>
-                    <option value="">Select blood type</option>
+                    <option value="" disabled>Select blood type</option>
                     <option value="O+">O+</option>
                     <option value="O-">O-</option>
                     <option value="A+">A+</option>
@@ -67,7 +74,7 @@ export default function RecieverRegister(){
             <hr/>
             <label htmlFor="emergencyLevel"> Emergency level <span aria-hidden="true" style={{ color: "red", background:"inherit" }}>*</span> <br/>
                 <select id="emergencyLevel" name="emergencyLevel" value={formData.emergencyLevel} onChange={handleChange} required>
-                    <option value="">Select emergency level</option>
+                    <option value="" disabled>Select emergency level</option>
                     <option value="high">high</option>
                     <option value="medium">medium</option>
                     <option value="low">low</option>
@@ -95,6 +102,9 @@ export default function RecieverRegister(){
             
         </form>
         
-        
+        <div style={{display: recieptVisibilty?"block":"none"}} >
+            {recieverOutput && <Reciept DonorData={null} RecieverData={recieverOutput} />}        
+        </div>
+
     </div>)
 }

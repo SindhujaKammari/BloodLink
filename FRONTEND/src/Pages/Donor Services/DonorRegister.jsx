@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { DonorRegister as registerDonor } from "../../API/bloodlinkAPI";
 import "../Styles.css";
-import DonorReciept from "../../Component/DonorReciept";
-import "../../Component/DonorReciept.css";
+import Reciept from "../../Component/Reciept";
 
 function ModifyDate(lastDonate){
     if(!lastDonate) return "";
@@ -40,7 +39,8 @@ export default function DonorRegister(){
                 ...formData,
                 lastDonate: ModifyDate(formData.lastDonate)
             };
-            setDonorOutput(await registerDonor(donorData));
+            const response = await registerDonor(donorData);
+            setDonorOutput({ ...donorData, ...response });
             setMessage("Registration successful!");
             setFormData({
                 donorName: "",
@@ -109,8 +109,8 @@ export default function DonorRegister(){
             {message && <p role="status">{message}{console.log(message)}</p>}
         </form>
         <div style={{display: recieptVisibilty?"block":"none"}} >
-            {DonorOutput && <DonorReciept DonorOutput={DonorOutput} />}
-        </div>
+            {DonorOutput && <Reciept DonorData={DonorOutput} RecieverData={null} />}
+        </div> 
         
     </div>);
 }

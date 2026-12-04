@@ -2,7 +2,7 @@ import { useState } from "react";
 import { DonorUpdate, getDonor } from "../../API/bloodlinkAPI";
 import "../Styles.css";
 import { useNavigate } from "react-router-dom";
-import DonorReciept from "../../Component/DonorReciept";
+import DonorReciept from "../../Component/Reciept";
 
 export default function ModifyDonor() {
     const navigate = useNavigate();
