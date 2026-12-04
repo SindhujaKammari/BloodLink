@@ -121,7 +121,7 @@ export default function Reciept({DonorData,RecieverData}){
                         </div>
                     </div>
                     <h5 style={{background:"inherit"}}>Please keep this ID safe or take a screenshot of this page.</h5>
-                    <button onClick={()=>navigate("/search")} id="findDonors">Find Donors</button>
+                    <button onClick={()=>navigate("/search/donors")} id="findDonors">Find Donors</button>
                     <button onClick={()=> window.print()} id="printReciept">Print Receipt</button>
 
                 </div> : null}

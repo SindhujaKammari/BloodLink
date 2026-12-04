@@ -3,6 +3,7 @@ import { DonorUpdate, getDonor } from "../../API/bloodlinkAPI";
 import "../Styles.css";
 import { useNavigate } from "react-router-dom";
 import DonorReciept from "../../Component/Reciept";
+import Reciept from "../../Component/Reciept";
 
 export default function ModifyDonor() {
     const navigate = useNavigate();
@@ -131,7 +132,7 @@ export default function ModifyDonor() {
             </form>
 
             <div style={{display: donorReciept? "block":"none" }}>
-                {<DonorReciept DonorOutput={formData}/>}
+                {<Reciept DonorData={formData} RecieverData={null}/>}
             </div>
         </div>
     )

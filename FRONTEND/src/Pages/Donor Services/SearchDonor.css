@@ -1,54 +1,61 @@
 .search-donors-form-container{
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
+    width: min(100% - 32px, 1000px);
+    margin: 24px auto 0;
 }
 #search-donor-form{
     display:flex;
     flex-direction:row;
     align-items:center;
     justify-content:center;
-    position: relative;
-    top:20px;
-    height: 100px;
-    width: fit-content;
+    flex-wrap: wrap;
+    gap: 8px;
+    height: auto;
+    width: 100%;
     padding: 14px;
     background-color: #FFFFFF;
     box-shadow: 0px 5px 20px rgba(0, 0, 0, 0.08);
     border-radius: 10px;
 }
+.search-donors-form-container label {
+    flex: 1 1 210px;
+    min-width: 0;
+    margin: 0;
+}
+.search-donors-form-container input,
+.search-donors-form-container select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 40px;
+    margin: 6px 0 0;
+    padding: 0 10px;
+    border: 1px solid #656363;
+    border-radius: 5px;
+    background-color: #fff;
+    text-align: left;
+}
 .search-donor-separator{
     display: inline-block;
     align-self: center;
-    margin: 0 10px;
+    margin: 0 2px;
     width: 1px;
     height: 40px;
     color: rgb(0, 0, 0);
     font-size: 0;
 }
 
-
-
-label, input, select{
-    margin:10px;
-    height: 100%;
-    background-color: inherit;
-}
-
-input,select{
-    height: 35px;
-    width:250px;
-    text-align: center;
-    border:1px solid rgb(101, 99, 99);
-}
-
 #search-donor-button{
+    min-height: 40px;
     background-color: #EA580C ;
     color: #FFFFFF;
     border: none;
     padding: 10px 20px;
     border-radius: 5px;
     font-size: 16px;
+    cursor: pointer;
 }
 
 #search-donor-button:focus{
@@ -56,28 +63,28 @@ input,select{
     cursor: pointer;
 }
 
-ul{
+.search-donors ul{
     display: grid;
-    grid-template-columns: repeat(4,1fr);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: 16px;
+    width: min(100% - 32px, 1120px);
+    margin: 24px auto;
     background-color: inherit;
 }
 
-li{
+.search-donors li{
     height: auto;
-
-    margin: 10px auto;
+    margin: 0 auto;
     list-style: none;
-    position: relative;
-    top: 10px;
 }
 /* The whole card for one donor */
 .donor-card-container {
-  display: inline-block;
-  vertical-align: top;
+  display: block;
   box-sizing: border-box;
-  width: 350px;
-  max-width: calc(100% - 16px);
-  margin: 8px;
+  width: 100%;
+  max-width: 350px;
+  height: 100%;
+  margin: 0 auto;
   padding: 20px;
   text-align: left;
   overflow-wrap: anywhere;
@@ -110,4 +117,36 @@ li{
   font-size: 1.15em;
   font-weight: 700;
 }
-strong{background-color: inherit;}
+.search-donors strong{background-color: inherit;}
+
+@media (max-width: 640px) {
+    .search-donors-form-container {
+        width: min(100% - 24px, 480px);
+        margin-top: 16px;
+    }
+
+    #search-donor-form {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 18px;
+    }
+
+    .search-donors-form-container label {
+        flex: 1 1 auto;
+        width: 100%;
+    }
+
+    .search-donor-separator {
+        display: none;
+    }
+
+    #search-donor-button {
+        width: 100%;
+    }
+
+    .search-donors ul {
+        width: min(100% - 24px, 480px);
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,151 @@
+.home-page {
+    width: min(100% - 32px, 840px);
+    margin: 0 auto;
+    padding: 58px 0 30px;
+    color: #203d68;
+}
+
+.home-hero {
+    max-width: 720px;
+    margin: 0 auto 48px;
+    text-align: center;
+}
+
+.home-drop {
+    width: 54px;
+    height: 68px;
+    margin-bottom: 12px;
+    fill: #b5121b;
+}
+
+.home-drop-shine {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.55);
+    stroke-linecap: round;
+    stroke-width: 3;
+}
+
+.home-hero h2 {
+    margin: 0 auto 10px;
+    color: #203d68;
+    font-size: clamp(29px, 4vw, 38px);
+    line-height: 1.18;
+}
+
+.home-hero > p {
+    max-width: 540px;
+    margin: 0 auto;
+    color: #777;
+    font-size: 17px;
+    line-height: 1.55;
+}
+
+.home-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.home-button {
+    min-height: 46px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 22px;
+    border: 2px solid #203d68;
+    border-radius: 8px;
+    font-size: 16px;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.home-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(32, 61, 104, 0.16);
+}
+
+.home-button-primary {
+    border-color: #b5121b;
+    background: #b5121b;
+    color: white;
+}
+
+.home-button-secondary {
+    background: white;
+    color: #203d68;
+}
+
+.home-steps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.home-step {
+    min-height: 145px;
+    padding: 18px;
+    border: 1px solid #e6e2de;
+    border-top: 4px solid #b5121b;
+    border-radius: 10px;
+    background: white;
+    box-shadow: 0 5px 12px rgba(25, 38, 57, 0.1);
+}
+
+.home-step-number {
+    width: 30px;
+    height: 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 9px;
+    border-radius: 50%;
+    background: #203d68;
+    color: white;
+    font: 700 14px/1 Arial, sans-serif;
+}
+
+.home-step h3 {
+    margin: 0 0 5px;
+    color: #203d68;
+    font-size: 17px;
+}
+
+.home-step p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.home-disclaimer {
+    max-width: 680px;
+    margin: 28px auto 0;
+    color: #777;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+@media (max-width: 640px) {
+    .home-page {
+        padding-top: 42px;
+    }
+
+    .home-hero {
+        margin-bottom: 34px;
+    }
+
+    .home-steps {
+        grid-template-columns: 1fr;
+    }
+
+    .home-step {
+        min-height: 0;
+    }
+}
+
+@media (max-width: 380px) {
+    .home-actions {
+        flex-direction: column;
+    }
+}

@@ -1,11 +1,9 @@
 import { useState } from "react"
 import { RecieverRegister as registerReciever } from "../../API/bloodlinkAPI";
 import "../Styles.css";
-import { useNavigate } from "react-router-dom";
 import Reciept from "../../Component/Reciept";
 
 export default function RecieverRegister(){
-    const navigate = useNavigate();
     const [formData , setFormData] = useState(
         {
             recieverName:"",
@@ -17,7 +15,8 @@ export default function RecieverRegister(){
             unitRequired:""
         }
     )
-    const [msg , setMsg] = useState("In-Progress");
+    const [msg , setMsg] = useState("");
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const [recieverOutput, setRecieverOutput] = useState(null);
     const [recieptVisibilty , setRecieptVisibilty] = useState(false);
 
@@ -28,7 +27,8 @@ export default function RecieverRegister(){
 
     async function handleSubmit(event){
         event.preventDefault();
-        setMsg("In-Progress");
+        setMsg("");
+        setIsSubmitting(true);
         try {
             const reciever = await registerReciever({
                 ...formData,
@@ -47,8 +47,9 @@ export default function RecieverRegister(){
             setMsg("Completed");
             setRecieptVisibilty(true);
         } catch (error) {
-            setMsg(error.message);
-            navigate("/error");
+            setMsg(error instanceof Error ? error.message : "Registration failed. Please try again.");
+        } finally {
+            setIsSubmitting(false);
         }
     }
     
@@ -98,7 +99,10 @@ export default function RecieverRegister(){
             </label>
             <hr/>
 
-            <button type="submit">Submit</button>
+            <button type="submit" disabled={isSubmitting}>
+                {isSubmitting ? "Submitting..." : "Submit"}
+            </button>
+            {msg && <p role={msg === "Completed" ? "status" : "alert"}>{msg}</p>}
             
         </form>
         

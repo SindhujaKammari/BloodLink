@@ -1,33 +1,36 @@
 nav{
-    background-color: rgb(31, 59, 102);
-    width:750px;
-    height:35px;
-    color: white !important;
-    margin:10px;
+    background-color: #203d68;
+    width: min(100% - 32px, 750px);
+    min-height: 38px;
+    color: white;
+    margin: 8px auto 0;
+    padding: 6px 12px;
     display: flex;
     align-items: center;
     justify-content: center;
-    align-self: center;
-    border-radius:10px;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    border-radius: 10px;
 }
 
 nav a{
     background-color: inherit;
-    color:white !important;
+    color: white;
     text-decoration: none;
-    margin: 0 10px;
-    transition: all 0.3s ease;
+    font-size: 14px;
+    transition: background-color 0.2s ease;
 }
 
-.nav-separator {
-    flex: 0 0 1px;
-    height: 1em;
-    background-color: rgba(255, 255, 255, 0.6);
+nav a:hover,
+nav a:focus-visible{
+    color: white;
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
-nav a:focus{
-    background-color:rgba(255, 255, 255, 0.25);
-    padding:0px 10px;
-    border-radius: 3px;
-    height: 85%;
+@media (max-width: 520px) {
+    nav {
+        gap: 8px 14px;
+        padding: 10px 12px;
+    }
 }

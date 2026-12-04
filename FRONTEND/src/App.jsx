@@ -6,9 +6,9 @@ import StickyBar from './Component/StickyBar'
 function App() {
   return (
     <BrowserRouter>
-      <StickyBar/>
-      <Navbar/>
-      <LinkPages/>
+      <StickyBar />
+      <Navbar />
+      <LinkPages />
     </BrowserRouter>
   )
 }

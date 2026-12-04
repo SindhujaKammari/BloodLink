@@ -1,0 +1,132 @@
+.signin-page {
+    width: min(100% - 32px, 480px);
+    margin: auto;
+    padding: 52px 0;
+}
+
+.signin-card {
+    padding: 40px 34px 34px;
+    border: 1px solid #e3dfda;
+    border-top: 6px solid #b5121b;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 12px 28px rgba(27, 38, 52, 0.13);
+    text-align: center;
+}
+
+.signin-drop {
+    width: 48px;
+    height: 62px;
+    margin-bottom: 12px;
+    fill: #b5121b;
+}
+
+.signin-card h2 {
+    margin: 0;
+    color: #203d68;
+    font-size: clamp(28px, 6vw, 34px);
+    line-height: 1.2;
+}
+
+.signin-intro {
+    margin: 8px 0 30px;
+    color: #777;
+    font-size: 17px;
+}
+
+.signin-card form {
+    text-align: left;
+}
+
+.signin-card label {
+    display: block;
+    margin-bottom: 8px;
+    color: #292929;
+    font-size: 16px;
+}
+
+.signin-card input {
+    width: 100%;
+    min-height: 52px;
+    padding: 0 14px;
+    border: 1px solid #999;
+    border-radius: 7px;
+    background: #fff;
+    color: #292929;
+    font: inherit;
+    font-size: 16px;
+}
+
+.signin-card input:focus {
+    border-color: #203d68;
+    outline: 3px solid rgba(32, 61, 104, 0.14);
+}
+
+.signin-card input[aria-invalid="true"] {
+    border: 2px solid #b5121b;
+}
+
+.signin-hint,
+.signin-error,
+.signin-success {
+    min-height: 40px;
+    padding-top: 8px;
+    font-size: 14px;
+    line-height: 1.45;
+}
+
+.signin-hint {
+    color: #777;
+}
+
+.signin-error {
+    color: #a20d16;
+    font-weight: 700;
+}
+
+.signin-error span {
+    margin-right: 4px;
+}
+
+.signin-success {
+    color: #245c3b;
+}
+
+.signin-submit {
+    width: 100%;
+    min-height: 52px;
+    margin-top: 12px;
+    border: 0;
+    border-radius: 7px;
+    background: #b5121b;
+    color: white;
+    cursor: pointer;
+    font: inherit;
+    font-size: 17px;
+    transition: background-color 0.15s ease;
+}
+
+.signin-submit:hover {
+    background: #940d15;
+}
+
+.signin-submit:focus-visible {
+    outline: 3px solid rgba(32, 61, 104, 0.55);
+    outline-offset: 3px;
+}
+
+.signin-demo {
+    margin-top: 22px;
+    padding: 12px 14px;
+    border-radius: 9px;
+    background: #f5f1eb;
+    color: #777;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+    .signin-card {
+        padding: 32px 22px 24px;
+    }
+}
