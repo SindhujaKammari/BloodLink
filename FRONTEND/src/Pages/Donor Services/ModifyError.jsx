@@ -1,4 +1,4 @@
-import "./Error.css"
+import "./ModifyError.css"
 import { useLocation, useNavigate } from "react-router-dom";
 
 

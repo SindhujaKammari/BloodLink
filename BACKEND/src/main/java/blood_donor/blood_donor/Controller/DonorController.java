@@ -29,7 +29,7 @@ public class DonorController {
     }
 
     @GetMapping("/donor/{donor_id}")
-    public ResponseEntity<?> getDonor(@PathVariable("donor_id") String donorId) {
+    public ResponseEntity<?> getDonor(@Valid @PathVariable("donor_id") String donorId) {
         try {
             return ResponseEntity.of(donorRepo.findById(parseDonorId(donorId)));
         } catch (IllegalArgumentException exception) {
@@ -48,7 +48,7 @@ public class DonorController {
     }
 
     @PutMapping("/donor/update/{donor_id}")
-    public ResponseEntity<?> modifyDonor(@PathVariable String donor_id , @RequestBody Donor donor){
+    public ResponseEntity<?> modifyDonor(@Valid @PathVariable String donor_id , @RequestBody Donor donor){
         UUID parsedDonorId;
         try {
             parsedDonorId = parseDonorId(donor_id);

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { DonorUpdate, getDonor } from "../../API/bloodlinkAPI";
 import "../Styles.css";
 import { useNavigate } from "react-router-dom";
+import DonorReciept from "../../Component/DonorReciept";
 
 export default function ModifyDonor() {
     const navigate = useNavigate();
@@ -18,6 +19,7 @@ export default function ModifyDonor() {
 
     const [search , setSearch] = useState(true);
     const [formVisibility , setFormVisibility] = useState(false);
+    const [donorReciept , setDonorReciept] = useState(false);
 
 
     // SUBMIT FUNCTION FOR SEARCH DONOR ID 
@@ -27,6 +29,7 @@ export default function ModifyDonor() {
         try {
             const donor = await getDonor(donorId);
             setFormData({
+                donorId: donor.donorId || "",
                 donorName: donor.donorName || "",
                 bloodType: donor.bloodType || "",
                 phoneNum: donor.phoneNum || "",
@@ -59,10 +62,13 @@ export default function ModifyDonor() {
                 ...formData,
                 lastDonate: formData.lastDonate ? `${date}-${month}-${year}` : ""
             });
+            setFormVisibility(false);
+            setDonorReciept(true);
 
         } catch (error) {
             navigate("/error", { state: { message: error.message } });
         }
+        
     }
 
     return(
@@ -116,14 +122,17 @@ export default function ModifyDonor() {
                 </label>
                 <hr/>
 
-                <label htmlFor="lastDonate">Last Donation Date <span aria-hidden="true" style={{ color: "red", background:"inherit" }}>*</span> <br/>
+                <label htmlFor="lastDonate">Last Donation Date <br/>
                     <input id="lastDonate" type="date" name="lastDonate" value={formData.lastDonate} onChange={handleChanges}/>
                 </label>
                 <hr/>
 
                 <button type="submit">Update Donor</button>
-                
             </form>
+
+            <div style={{display: donorReciept? "block":"none" }}>
+                {<DonorReciept DonorOutput={formData}/>}
+            </div>
         </div>
     )
 }
