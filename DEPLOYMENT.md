@@ -16,7 +16,7 @@
 
 ## Deploy with the Render Blueprint
 
-1. In Render, choose **New → Blueprint** and connect the GitHub repository containing `render.yaml`.
+1. In Render, choose **New → Blueprint** and connect the GitHub repository containing `render.yaml`. The API Docker context is `BACKEND`, matching the paths used by `BACKEND/Dockerfile`.
 2. Render will create `bloodlink-api` and `bloodlink-frontend`. Supply the prompted environment variables:
    - `DB_URL`: the managed MySQL JDBC URL, for example `jdbc:mysql://DB_HOST:3306/bloodlink?sslMode=REQUIRED`.
    - `DB_USERNAME`: the database username.
