@@ -2,8 +2,9 @@ services:
   - type: web
     name: bloodlink-api
     runtime: docker
-    dockerfilePath: ./BACKEND/Dockerfile
-    dockerContext: ./BACKEND
+    rootDir: BACKEND
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
     healthCheckPath: /actuator/health
     envVars:
       - key: DB_URL
