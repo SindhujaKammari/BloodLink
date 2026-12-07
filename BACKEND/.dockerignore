@@ -1,8 +1,0 @@
-.env
-.git
-.idea
-.vscode
-target
-logs
-*.log
-mysql-apt-config_*.deb

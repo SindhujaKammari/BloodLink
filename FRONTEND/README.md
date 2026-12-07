@@ -1,26 +1,5 @@
 # React + Vite
 
-## BloodLink API and frontend deployment
-
-The frontend reads its API base URL from `VITE_API_BASE_URL`; API requests are
-centralized in `src/API/bloodlinkAPI.js`. The checked-in `.env.development`
-and `.env.production` files point to the deployed Railway API:
-
-`https://bloodlink-production-7ad276ca.up.railway.app`
-
-To deploy the frontend separately (for example, as a Render Static Site):
-
-- Set the service root directory to `FRONTEND`.
-- Build with `npm ci && npm run build`.
-- Publish the `dist` directory.
-- Set the build environment variable `VITE_API_BASE_URL` to the Railway API URL.
-- Keep the SPA rewrite from `/*` to `/index.html` so client-side routes work.
-
-On Railway, set the backend's `CORS_ALLOWED_ORIGINS` to the frontend's exact
-origin, including scheme but not a path or trailing slash, for example:
-`https://<your-frontend-domain>`. For multiple frontend origins, separate them
-with commas. The actual origin depends on the hosting provider/domain you choose.
-
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
 Currently, two official plugins are available:
