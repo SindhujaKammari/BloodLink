@@ -8,6 +8,7 @@ export default defineConfig({
   preview: {
     allowedHosts: [
       'amiable-integrity-production-82f6574e.up.railway.app'
+      //amiable-integrity-production-82f6574e.up.railway.app/
     ]
   }
 })
