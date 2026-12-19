@@ -16,5 +16,6 @@
     "javascript.validate.enable": true,
     "emmet.includeLanguages": {
         "javascript": "javascriptreact"
-    }
+    },
+    "java.configuration.updateBuildConfiguration": "automatic"
 }

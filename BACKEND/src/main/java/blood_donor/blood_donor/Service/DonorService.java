@@ -7,8 +7,7 @@ import java.util.UUID;
 
 import org.modelmapper.ModelMapper;
 
-
-import blood_donor.blood_donor.Java.Donor;
+import blood_donor.blood_donor.Entity.Donor;
 import blood_donor.blood_donor.Repos.DonorRepo;
 @Service
 public class DonorService {

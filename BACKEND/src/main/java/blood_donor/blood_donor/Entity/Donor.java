@@ -1,4 +1,4 @@
-package blood_donor.blood_donor.Java;
+package blood_donor.blood_donor.Entity;
 
 
 import java.time.LocalDate;

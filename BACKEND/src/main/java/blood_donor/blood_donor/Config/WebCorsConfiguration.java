@@ -1,4 +1,4 @@
-package blood_donor.blood_donor;
+package blood_donor.blood_donor.Config;
 
 import java.util.Arrays;
 

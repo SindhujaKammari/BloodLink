@@ -9,14 +9,16 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
 import jakarta.validation.Valid;
-import blood_donor.blood_donor.Java.Donor;
+import blood_donor.blood_donor.Entity.Donor;
 import blood_donor.blood_donor.Repos.DonorRepo;
 import blood_donor.blood_donor.Service.DonorService;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
 
 @RestController
+@RequestMapping("/donor")
 public class DonorController {
     private final DonorService donorService;
     private final DonorRepo donorRepo;
@@ -26,7 +28,7 @@ public class DonorController {
         this.donorRepo = donorRepo;
     }
 
-    @GetMapping("/donor/{donor_id}")
+    @GetMapping("/get/{donor_id}")
     public ResponseEntity<?> getDonor(@Valid @PathVariable("donor_id") String donorId) {
         try {
             return ResponseEntity.of(donorRepo.findById(parseDonorId(donorId)));
@@ -35,7 +37,7 @@ public class DonorController {
         }
     }
 
-    @PostMapping("/donor/register")
+    @PostMapping("/register")
     public ResponseEntity<DonorRegistrationResponse> registerDonor(@Valid @RequestBody Donor donor) {
         Donor response = donorService.registerDonor(donor);
         return ResponseEntity.status(HttpStatus.ACCEPTED)
@@ -45,7 +47,7 @@ public class DonorController {
                         response.getBloodType()));
     }
 
-    @PutMapping("/donor/update/{donor_id}")
+    @PutMapping("/update/{donor_id}")
     public ResponseEntity<?> modifyDonor(@Valid @PathVariable String donor_id , @RequestBody Donor donor){
         UUID parsedDonorId;
         try {

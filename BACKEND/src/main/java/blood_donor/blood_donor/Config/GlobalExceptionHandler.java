@@ -1,4 +1,4 @@
-package blood_donor.blood_donor;
+package blood_donor.blood_donor.Config;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
